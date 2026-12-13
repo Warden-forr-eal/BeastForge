@@ -53,6 +53,6 @@ This compact release retains selected independent tests rather than the complete
 - UV mapping uses padded individual triangle charts; no normal-map baking is implemented.
 - No Blender, Roblox or other engine import/playback validation is claimed.
 
-## License status
+## License
 
-No public license has been selected. Review source and asset rights and add an approved license before publishing or redistributing. Third-party dependencies have their own licenses.
+BeastForge is released under the MIT License. See [LICENSE](LICENSE) for details. Third-party dependencies retain their respective licenses.
