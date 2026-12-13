@@ -1,39 +1,60 @@
-# BeastForge
+# BeastForge Studio
 
-Experimental Python toolkit for procedural creature modeling, anatomical volumes, surface detailing, mesh optimization, skeletal deformation and material baking. This is a public-release **candidate**, not a finished game-ready asset generator or a hosted AI service.
+**v0.2.0 release candidate** — an experimental, open-source creature modeling toolkit and a standalone Blender add-on. Build editable creature presets, adjust their proportions and colors, and generate portable texture maps. No API key or paid service is required.
 
-![Moonmantle geometry comparison](examples/moonmantle-comparison.png)
+![Three generated creature presets, solid and textured](examples/studio-gallery.png)
 
-## Quick start
+Software-rendered geometry and baked base color, not Blender screenshots or engine renders.
 
-Python 3.10+; use a virtual environment. On macOS or Linux:
+## Install in Blender
+
+Target: Blender 4.2 or newer. Download `BeastForge-Studio-Blender.zip` from the release assets when published, or build it locally with `python3 tools/build_addon.py dist/BeastForge-Studio-Blender.zip`. Do not extract the add-on zip for normal installation.
+
+1. Open Blender, then **Edit > Preferences > Add-ons**.
+2. Use the upper-right menu and **Install from Disk** (legacy add-on), choose the zip, and enable **BeastForge Studio**.
+3. Open the 3D View, press **N**, and select the **BeastForge** tab.
+4. Choose a creature, adjust proportions and materials, then select **Generate creature**. Use Material Preview to inspect shaders.
+
+The operator creates a new mesh at the 3D cursor, leaves existing objects intact, and assigns named anatomical vertex groups. Slider changes apply to the next generated mesh; they do not live-edit existing meshes. Native Blender verification is pending. See [installation and smoke testing](docs/BLENDER.md).
+
+## Presets
+
+| Creature | Design | Default triangles |
+| --- | --- | ---: |
+| Moonmantle | Armored scarab | 11,964 |
+| Tideveil | Aquatic ray | 8,048 |
+| Vesperhart | Antlered frost stag | 11,844 |
+
+The add-on includes width, length, height, front width and outer-span controls, four palettes, surface grain, roughness bias and metallic accents. Presets retain their authored topology; proportion changes are continuous coordinate deformations. These are original existing designs repackaged as editable presets, not newly hand-sculpted AAA assets.
+
+## Command-line quick start
+
+Python 3.10+. Create a virtual environment for optional material-baking dependencies:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-mkdir output
-python scripts/moonmantle_v03.py output/moonmantle.obj
+mkdir -p output
+python scripts/studio_cli.py moonmantle output/moonmantle.obj --palette ember --width 1.12
 python scripts/audit_obj.py output/moonmantle.obj --closed
-python scripts/material_bake.py output/moonmantle.obj output/textured --profile shell --resolution 2048
+python scripts/studio_materials.py output/moonmantle.obj output/moonmantle-textured --profile shell --resolution 2048
 ```
 
-On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. Inspect the exported OBJ and MTL in a compatible 3D application. Blender and game-engine import have not been verified. The sample uses closed overlapping shells.
+Use `python scripts/studio_cli.py --help` for other presets and controls. Windows PowerShell activation: `.venv\Scripts\Activate.ps1`. Geometry generation itself uses only the standard library. Portable material baking needs NumPy and Pillow. The textured output includes an OBJ, MTL and four PNG maps (base color, roughness, metallic, height); keep them together. The native Blender node materials are a separate workflow, not automatically baked into the portable maps.
 
 ## Toolkit map
 
 | Area | Modules |
 | --- | --- |
+| Presets & customization | `studio_core`, `studio_cli`, `moonmantle_v03`, `tideveil_v04`, `vesperhart` |
 | Geometry | `geometry`, `sculpt`, `organic`, `surface` |
 | Anatomy | `anatomy`, `bodyplan`, `face`, `functional_anatomy` |
 | Surface detail | `detail`, `creative`, `art_surface` |
-| Mesh audit and optimization | `audit_obj`, `component_audit`, `optimize` |
+| Mesh audit & optimization | `audit_obj`, `component_audit`, `optimize` |
 | Experimental rigging | `rig`, `biological_rig`, `adaptive_binding`, `rig_export`, `motion_validation` |
-| Texture baking | `material_bake` |
-
-All modules are under `scripts/`. Import them from that directory for custom experiments. See their docstrings and included tests for examples.
-
-![Texture experiments](examples/material-preview.png)
+| Texture baking | `material_bake`, `studio_materials` |
+| Blender integration | `blender_addon`, `tools/build_addon.py` |
 
 ## Tests
 
@@ -43,15 +64,15 @@ python -m unittest discover -p 'test_*.py'
 python selftest.py
 ```
 
-This compact release retains selected independent tests rather than the complete development archive. See [release checks](docs/RELEASE_CHECKS.md) and [test log](docs/test-results.txt).
+Local selected tests passed; see [release checks](docs/RELEASE_CHECKS.md) and [test log](docs/test-results.txt). Run the included Blender smoke test separately before claiming Blender compatibility.
 
 ## Limitations
 
-- Artist-authored parameters are required; there is no automatic text-to-creature interface.
-- Basic topology checks do not detect all intersections or prove artistic quality.
-- Rigging and animation are experimental, with limited validated motion ranges.
-- UV mapping uses padded individual triangle charts; no normal-map baking is implemented.
-- No Blender, Roblox or other engine import/playback validation is claimed.
+- Preset-based generation, not text-to-3D AI. No arbitrary species generator or live slider editing of existing objects.
+- Geometry uses closed overlapping shells; checks do not establish self-intersection-free geometry, deformation readiness or artistic quality.
+- Rigging remains experimental and is not exposed through this add-on.
+- Portable UVs use padded triangle charts, which are inefficient compared with hand-authored UV islands. Height maps are not tangent-space normal maps.
+- Blender add-on runtime, Roblox importing and in-engine playback have not been verified here.
 
 ## License
 

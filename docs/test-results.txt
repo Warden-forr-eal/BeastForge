@@ -1,9 +1,9 @@
-............................................/mnt/data/BeastForge-release-candidate/scripts/test_material_bake.py:16: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpvwb3pcpq/out/basecolor.png'>
+............................................/mnt/data/BeastForge-v0.2-release/scripts/test_material_bake.py:16: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp3cz_dmpc/out/basecolor.png'>
   p=Path(d);(p/'source.obj').write_text('v 0 0 0\nv 1 0 0\nv 0 1 0\ng skin\nf 1 2 3\n');out=p/'out';bake(p/'source.obj',out,'fur',64,3);a=read_obj(p/'source.obj');b=read_obj(out/'textured.obj');np.testing.assert_array_equal(a[0],b[0]);np.testing.assert_array_equal(a[1],b[1]);self.assertTrue(np.all(np.load(out/'uv_pixels.npy')<64));self.assertEqual(Image.open(out/'basecolor.png').size,(64,64))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-....................
+...............................
 ----------------------------------------------------------------------
-Ran 64 tests in 4.341s
+Ran 75 tests in 8.627s
 
 OK
 test_bad_radius (__main__.ToolkitTests.test_bad_radius) ... ok
@@ -14,6 +14,6 @@ test_reject_bad_mesh (__main__.ToolkitTests.test_reject_bad_mesh) ... ok
 test_undefined_material (__main__.ToolkitTests.test_undefined_material) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.721s
+Ran 6 tests in 0.174s
 
 OK

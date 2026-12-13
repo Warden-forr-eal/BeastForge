@@ -64,7 +64,7 @@ def field(p,c,g,m,profile):
     else:color*=1+.045*n[...,None]
     return np.clip(color,0,1),r,metal,np.clip(h,0,1)
 
-def bake(source,out,profile='fur',resolution=4096,pad=3):
+def bake(source,out,profile='fur',resolution=4096,pad=3,field_fn=None):
     v,f,c,g,m=read_obj(source);n=len(f);cols=math.ceil(math.sqrt(n));tile=resolution//cols
     if tile<2*pad+5:raise ValueError('Atlas too small for padding')
     out=Path(out);out.mkdir(parents=True,exist_ok=True);span=tile-2*pad-1
@@ -78,7 +78,7 @@ def bake(source,out,profile='fur',resolution=4096,pad=3):
         for start in range(0,len(ids),128):
             i=np.array(ids[start:start+128]);row,col=np.divmod(i,cols);x=col*tile;y=row*tile
             p=tri[i,0,None,None,:]+s[None,:,:,None]*(tri[i,1]-tri[i,0])[:,None,None,:]+t[None,:,:,None]*(tri[i,2]-tri[i,0])[:,None,None,:]
-            a,b,k,h=field(p,c[i,None,None,:],group,mat,profile)
+            a,b,k,h=(field_fn or field)(p,c[i,None,None,:],group,mat,profile)
             sl=(y[:,None,None]+yy,x[:,None,None]+xx)
             albedo[sl]=np.rint(a*255).astype(np.uint8);rough[sl]=np.rint(b*255).astype(np.uint8);metal[sl]=np.rint(k*255).astype(np.uint8);height[sl]=np.rint(h*255).astype(np.uint8)
             uv[i,0]=np.stack((x+pad+.5,y+pad+.5),1);uv[i,1]=np.stack((x+pad+span+.5,y+pad+.5),1);uv[i,2]=np.stack((x+pad+.5,y+pad+span+.5),1)

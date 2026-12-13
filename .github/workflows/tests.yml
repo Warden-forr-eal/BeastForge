@@ -14,3 +14,5 @@ jobs:
         working-directory: scripts
       - run: python selftest.py
         working-directory: scripts
+      - run: python tools/build_addon.py dist/BeastForge-Studio-Blender.zip
+      - run: python -m zipfile -t dist/BeastForge-Studio-Blender.zip

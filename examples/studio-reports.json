@@ -1,0 +1,62 @@
+{
+  "moonmantle": {
+    "vertices": 6128,
+    "triangles": 11964,
+    "groups": 73,
+    "materials": 15,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "errors": [],
+    "material_bake": {
+      "source": "moonmantle.obj",
+      "profile": "shell",
+      "vertices": 6128,
+      "triangles": 11964,
+      "resolution": 2048,
+      "chart_px": 18,
+      "padding_px": 3,
+      "geometry_changed": false
+    }
+  },
+  "tideveil": {
+    "vertices": 4098,
+    "triangles": 8048,
+    "groups": 37,
+    "materials": 15,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "errors": [],
+    "material_bake": {
+      "source": "tideveil.obj",
+      "profile": "marine",
+      "vertices": 4098,
+      "triangles": 8048,
+      "resolution": 2048,
+      "chart_px": 22,
+      "padding_px": 3,
+      "geometry_changed": false
+    }
+  },
+  "vesperhart": {
+    "vertices": 6080,
+    "triangles": 11844,
+    "groups": 79,
+    "materials": 14,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edges": 0,
+    "errors": [],
+    "material_bake": {
+      "source": "vesperhart.obj",
+      "profile": "fur",
+      "vertices": 6080,
+      "triangles": 11844,
+      "resolution": 2048,
+      "chart_px": 18,
+      "padding_px": 3,
+      "geometry_changed": false
+    }
+  }
+}
